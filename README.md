@@ -1,9 +1,9 @@
 # oh-taku-redirects
 
-Nginx container that redirects:
+Nginx container that serves under oh-taku.com:
 
-- `/farmacorp` -> https://farmacorp.com.bo/
-- `/amarket` -> https://amarket.com.bo/
+- `/farmacorp/` -> https://farmacorp.com/ (reverse proxy)
+- `/amarket/` -> https://amarket.com.bo/ (reverse proxy)
 
 ## Deploy on Dokploy
 
@@ -11,7 +11,7 @@ Nginx container that redirects:
 2. Domains: add `test.oh-taku.com` (later `oh-taku.com`), container port `80`, HTTPS on.
 3. Deploy.
 
-Redirects use 302 for testing. Switch to 301 in `default.conf` when final.
+Known issue: Shopify returns 429 for collection and product pages requested through the proxy.
 
 ## Local test
 
